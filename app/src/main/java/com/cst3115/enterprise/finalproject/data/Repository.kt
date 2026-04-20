@@ -5,6 +5,7 @@ import com.cst3115.enterprise.finalproject.data.entities.AssetEntity
 import com.cst3115.enterprise.finalproject.data.entities.AssetEntityDAO
 import com.cst3115.enterprise.finalproject.data.entities.TaskEntity
 import com.cst3115.enterprise.finalproject.data.entities.TaskEntityDAO
+import kotlinx.coroutines.flow.Flow
 
 class Repository(ctx: Context) {
 
@@ -15,14 +16,14 @@ class Repository(ctx: Context) {
 
     suspend fun upsertAsset(asset: AssetEntity) { assetDao.upsert(asset) }
     suspend fun getAssetById(id: Int): AssetEntity { return assetDao.getAssetById(id) }
-    suspend fun getAllAssets(): List<AssetEntity> { return assetDao.getAllAssets() }
+    fun getAllAssets(): Flow<List<AssetEntity>> { return assetDao.getAllAssets() }
     suspend fun deleteAsset(asset: AssetEntity) { assetDao.delete(asset) }
 
     // Tasks =======================================================================
 
     suspend fun upsertTask(task: TaskEntity) { taskDao.upsert(task) }
     suspend fun getTaskById(id: Int): TaskEntity { return taskDao.getTaskById(id) }
-    suspend fun getTaskByCompletion(completed: Boolean): List<TaskEntity> { return taskDao.getTaskByCompletion(completed) }
-    suspend fun getAllTasks(): List<TaskEntity> { return taskDao.getAllTasks() }
+    fun getTaskByCompletion(completed: Boolean): Flow<List<TaskEntity>> { return taskDao.getTaskByCompletion(completed) }
+    fun getAllTasks(): Flow<List<TaskEntity>> { return taskDao.getAllTasks() }
     suspend fun deleteTask(task: TaskEntity) { taskDao.delete(task) }
 }

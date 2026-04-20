@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.cst3115.enterprise.finalproject.data.MainViewModel
 import com.cst3115.enterprise.finalproject.screens.*
 
 object Routes {
@@ -17,39 +18,31 @@ object Routes {
     const val CREATE_TASK = "create_tasks"
 }
 
-
-// TODO : add view model parameters to the composable functions as needed
 @Composable
-fun AppNavigation(navController: NavHostController){
+fun AppNavigation(navController: NavHostController, viewmodel: MainViewModel){
 
     NavHost(navController = navController, startDestination = Routes.LOGIN) {
         composable(Routes.LOGIN) {
             LoginScreen(navController)
         }
         composable(Routes.DASHBOARD) {
-            DashboardScreen(navController)
-        }
-        composable(Routes.TASKS) {
-            TaskListScreen(navController)
-        }
-        composable(Routes.ASSETS) {
-            AssetListScreen(navController)
+            DashboardScreen(navController, viewmodel)
         }
         composable(Routes.ASSET_DETAIL + "/{assetId}") {
             backStackEntry ->
             val assetId = backStackEntry.arguments?.getString("assetId")
-            AssetDetailScreen(navController, "REPLACE WITH VIEW MODEL HERE *****", assetId)
+            AssetDetailScreen(navController, viewmodel, assetId)
         }
         composable(Routes.TASK_DETAIL + "/{taskId}") {
             backStackEntry ->
             val taskId = backStackEntry.arguments?.getString("taskId")
-            TaskDetailScreen(navController,"REPLACE WITH VIEW MODEL HERE *****", taskId)
+            TaskDetailScreen(navController,viewmodel, taskId)
         }
         composable(Routes.CREATE_ASSET) {
-            AddAssetScreen(navController, "REPLACE WITH VIEW MODEL HERE *****")
+            AddAssetScreen(navController, viewmodel)
         }
         composable(Routes.CREATE_TASK) {
-            CreateTaskScreen(navController)
+            AddTaskScreen(navController, viewmodel)
         }
     }
 
