@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import com.cst3115.enterprise.finalproject.data.entities.AssetEntity
 import com.cst3115.enterprise.finalproject.data.entities.AssetEntityDAO
 import com.cst3115.enterprise.finalproject.data.entities.TaskEntity
 import com.cst3115.enterprise.finalproject.data.entities.TaskEntityDAO
 
 @Database(entities = [AssetEntity::class, TaskEntity::class], version = 1, exportSchema = false)
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun assetDao(): AssetEntityDAO

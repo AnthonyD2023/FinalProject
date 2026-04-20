@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Query
 import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface AssetEntityDAO {
@@ -15,9 +16,8 @@ interface AssetEntityDAO {
     suspend fun getAssetById(id: Int): AssetEntity
 
     @Query("SELECT * FROM tbl_asset")
-    suspend fun getAllAssets(): List<AssetEntity>
+    fun getAllAssets(): Flow<List<AssetEntity>>
 
     @Delete
     suspend fun delete(asset: AssetEntity)
-
 }
